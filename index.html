@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AguaViva — Revista de Pesca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e8;--bg2:#ede8dc;--bg3:#e5dfd0;--surface:#fff;--surface2:#faf8f4;--text:#1a1410;--text2:#4a3f33;--text3:#7a6d60;--accent:#1b5e20;--gold:#b8860b;--border:rgba(26,20,16,.12);--shadow:rgba(26,20,16,.08);--tag-bg:rgba(27,94,32,.1);--tag-text:#1b5e20}
+[data-theme="dark"]{--bg:#0d1a14;--bg2:#111f18;--bg3:#162a1e;--surface:#1a2d22;--surface2:#1f3528;--text:#e8f5e9;--text2:#a5c9ac;--text3:#6d9975;--accent:#66bb6a;--gold:#ffd54f;--border:rgba(102,187,106,.15);--shadow:rgba(0,0,0,.3);--tag-bg:rgba(102,187,106,.12);--tag-text:#81c784}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .4s,color .4s;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(27,94,32,.04),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(2,119,189,.04),transparent 50%);pointer-events:none;z-index:0}
+[data-theme="dark"] body::before{background:radial-gradient(ellipse at 20% 50%,rgba(102,187,106,.06),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(79,195,247,.05),transparent 50%)}
+header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);transition:background .4s,border-color .4s}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo-icon{width:42px;height:42px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 2px 12px rgba(27,94,32,.3);transition:transform .3s,box-shadow .3s}
+.logo:hover .logo-icon{transform:rotate(-15deg) scale(1.05)}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--text);line-height:1;transition:color .4s}
+.logo-text span{display:block;font-size:.6rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:2px}
+nav{display:flex;align-items:center;gap:.25rem}
+nav a{font-size:.82rem;color:var(--text2);text-decoration:none;padding:.5rem .9rem;border-radius:4px;transition:color .2s,background .2s}
+nav a:hover{color:var(--accent);background:var(--tag-bg)}
+.theme-toggle{position:relative;width:56px;height:28px;cursor:pointer;flex-shrink:0}
+.theme-toggle input{display:none}
+.toggle-track{position:absolute;inset:0;border-radius:14px;background:var(--bg3);border:1px solid var(--border);overflow:hidden;transition:background .3s}
+.toggle-track::before{content:'☀️';position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:.7rem;transition:opacity .3s}
+.toggle-track::after{content:'🌙';position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:.7rem;opacity:.4;transition:opacity .3s}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--accent);transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+input:checked~.toggle-thumb{transform:translateX(28px)}
+[data-theme="dark"] .toggle-track::before{opacity:.4}
+[data-theme="dark"] .toggle-track::after{opacity:1}
+.hero{max-width:1200px;margin:0 auto;padding:4rem 2rem 2rem;position:relative;z-index:1;animation:fadeUp .7s ease both}
+.hero-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.25rem}
+.hero-label::before{content:'';display:inline-block;width:24px;height:1px;background:var(--accent)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;line-height:1.05;color:var(--text);max-width:700px;margin-bottom:1.5rem;transition:color .4s}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:1.1rem;color:var(--text2);max-width:500px;line-height:1.7;font-weight:300;transition:color .4s}
+.featured{max-width:1200px;margin:0 auto;padding:2rem 2rem 3rem;position:relative;z-index:1;animation:fadeUp .7s .15s ease both}
+.featured-card{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 4px 32px var(--shadow);transition:background .4s,border-color .4s,transform .3s,box-shadow .3s;text-decoration:none;color:inherit}
+.featured-card:hover{transform:translateY(-3px);box-shadow:0 12px 48px var(--shadow)}
+.featured-img{position:relative;overflow:hidden;min-height:380px;background:linear-gradient(135deg,#0d47a1,#1b5e20,#004d40)}
+.water-scene{position:absolute;inset:0}
+.sky-layer{position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(180deg,#1a237e,#0277bd 60%,rgba(2,119,189,.3))}
+.water-layer{position:absolute;bottom:0;left:0;right:0;height:55%;background:linear-gradient(180deg,rgba(2,100,175,.6),rgba(1,60,110,.9))}
+.sun{position:absolute;top:18%;left:55%;width:60px;height:60px;background:radial-gradient(circle,#fff7e0,#ffd54f 40%,rgba(255,213,79,0) 70%);border-radius:50%;animation:pulseSun 3s ease-in-out infinite}
+@keyframes pulseSun{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.fish-anim{position:absolute;bottom:28%;left:15%;animation:swim 6s ease-in-out infinite}
+@keyframes swim{0%,100%{transform:translateX(0)}25%{transform:translateX(30px)}75%{transform:translateX(-10px)}}
+.wave{position:absolute;bottom:44%;left:0;right:0;height:20px}
+.wave::before{content:'';position:absolute;top:0;left:-100%;width:200%;height:100%;background:rgba(79,195,247,.3);border-radius:50%;animation:waveMove 4s linear infinite}
+@keyframes waveMove{to{transform:translateX(50%)}}
+.featured-badge{position:absolute;top:1.5rem;left:1.5rem;background:var(--gold);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.35rem .75rem;border-radius:2px}
+.featured-content{padding:2.5rem;display:flex;flex-direction:column;justify-content:center}
+.category-tag{display:inline-block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tag-text);background:var(--tag-bg);padding:.3rem .7rem;border-radius:2px;font-weight:600;margin-bottom:1rem;transition:background .4s,color .4s}
+.featured-content h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;line-height:1.2;margin-bottom:1rem;color:var(--text);transition:color .4s}
+.featured-content p{font-size:.95rem;color:var(--text2);line-height:1.75;font-weight:300;margin-bottom:1.5rem;transition:color .4s}
+.article-meta{display:flex;align-items:center;gap:1rem;font-size:.78rem;color:var(--text3);flex-wrap:wrap}
+.section-header{max-width:1200px;margin:0 auto;padding:2rem 2rem 1.25rem;display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1}
+.section-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.75rem;transition:color .4s}
+.section-title::after{content:'';display:block;width:40px;height:2px;background:var(--accent)}
+.see-all{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:600;border-bottom:1px solid transparent;transition:border-color .2s}
+.see-all:hover{border-bottom-color:var(--accent)}
+.articles-grid{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative;z-index:1;animation:fadeUp .7s .25s ease both}
+.article-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:background .4s,border-color .4s,transform .3s,box-shadow .3s}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px var(--shadow)}
+.card-img{height:200px;position:relative;overflow:hidden;flex-shrink:0}
+.ci1{background:linear-gradient(135deg,#1b5e20,#388e3c,#1a237e)}
+.ci2{background:linear-gradient(135deg,#0d47a1,#0277bd,#006064)}
+.ci3{background:linear-gradient(135deg,#bf360c,#e65100,#1b5e20)}
+.ci4{background:linear-gradient(135deg,#4a148c,#1565c0,#006064)}
+.ci5{background:linear-gradient(135deg,#004d40,#00695c,#1b5e20)}
+.ci6{background:linear-gradient(135deg,#e65100,#f57c00,#0d47a1)}
+.card-img-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;opacity:.4;transition:transform .4s,opacity .4s}
+.article-card:hover .card-img-icon{transform:scale(1.15);opacity:.55}
+.card-body{padding:1.25rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.35;margin:.5rem 0 .6rem;color:var(--text);transition:color .2s}
+.article-card:hover .card-body h3{color:var(--accent)}
+.card-body p{font-size:.84rem;color:var(--text2);line-height:1.65;font-weight:300;flex:1;transition:color .4s}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text3);transition:color .4s,border-color .4s}
+.difficulty{display:flex;gap:2px}
+.dd{width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .4s}
+.dd.a{background:var(--accent)}
+.content-with-sidebar{max-width:1200px;margin:0 auto;padding:2rem 2rem 4rem;display:grid;grid-template-columns:1fr 300px;gap:3rem;position:relative;z-index:1}
+.tips-list{display:flex;flex-direction:column;gap:1rem}
+.tip-item{display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:inherit;transition:background .4s,border-color .4s,transform .2s}
+.tip-item:hover{transform:translateX(4px);border-color:var(--accent)}
+.tip-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--accent);line-height:1;opacity:.25;flex-shrink:0;width:36px;transition:opacity .2s}
+.tip-item:hover .tip-num{opacity:.5}
+.tip-content h4{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;margin-bottom:.25rem;color:var(--text);transition:color .4s}
+.tip-content p{font-size:.8rem;color:var(--text3);line-height:1.6;font-weight:300}
+.sidebar{display:flex;flex-direction:column;gap:1.5rem}
+.sidebar-widget{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.5rem;transition:background .4s,border-color .4s}
+.widget-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;transition:color .4s,border-color .4s}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag-pill{font-size:.72rem;padding:.3rem .7rem;border-radius:100px;background:var(--tag-bg);color:var(--tag-text);cursor:pointer;border:1px solid transparent;transition:border-color .2s,transform .2s;font-weight:600}
+.tag-pill:hover{border-color:var(--accent);transform:scale(1.05)}
+.season-item{padding:.5rem 0;border-bottom:1px solid var(--border)}
+.season-item:last-child{border-bottom:none}
+.season-row{display:flex;justify-content:space-between;align-items:center}
+.season-label{font-weight:600;color:var(--text);font-size:.85rem;transition:color .4s}
+.season-sub{font-size:.72rem;color:var(--text3)}
+.season-bar{height:4px;border-radius:2px;background:var(--accent);margin-top:6px;transition:width .6s ease}
+.newsletter{max-width:1200px;margin:0 auto 4rem;padding:0 2rem;position:relative;z-index:1}
+.newsletter-inner{background:var(--accent);border-radius:8px;padding:3rem;text-align:center;position:relative;overflow:hidden}
+.newsletter-inner::before{content:'🎣';position:absolute;font-size:8rem;opacity:.08;right:2rem;top:50%;transform:translateY(-50%)}
+.newsletter h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:.75rem}
+.newsletter p{color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:2rem;font-weight:300}
+.newsletter-form{display:flex;gap:.75rem;max-width:400px;margin:0 auto}
+.newsletter-input{flex:1;padding:.75rem 1rem;border:none;border-radius:4px;background:rgba(255,255,255,.2);color:#fff;font-size:.9rem;outline:none;font-family:'Source Serif 4',serif}
+.newsletter-input::placeholder{color:rgba(255,255,255,.6)}
+.newsletter-input:focus{background:rgba(255,255,255,.3)}
+.newsletter-btn{padding:.75rem 1.5rem;background:#fff;color:#2e7d32;border:none;border-radius:4px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:'Source Serif 4',serif;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.newsletter-btn:hover{transform:scale(1.03);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+footer{border-top:1px solid var(--border);background:var(--bg2);padding:2rem;text-align:center;font-size:.78rem;color:var(--text3);transition:background .4s,border-color .4s,color .4s;position:relative;z-index:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.articles-grid{grid-template-columns:1fr 1fr}.featured-card{grid-template-columns:1fr}.featured-img{min-height:220px}.content-with-sidebar{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:560px){.articles-grid{grid-template-columns:1fr}.newsletter-form{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🎣</div>
+      <div class="logo-text">AguaViva<span>Revista de Pesca</span></div>
+    </a>
+    <nav>
+      <a href="#">Técnicas</a>
+      <a href="#">Equipamentos</a>
+      <a href="#">Espécies</a>
+      <a href="#">Destinos</a>
+      <a href="#">Iniciantes</a>
+    </nav>
+    <label class="theme-toggle" title="Alternar modo escuro/claro">
+      <input type="checkbox" id="themeToggle">
+      <div class="toggle-track"></div>
+      <div class="toggle-thumb"></div>
+    </label>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-label">Edição Especial de Abril</div>
+  <h1>A arte e a ciência da <em>pesca perfeita</em></h1>
+  <p class="hero-sub">Guias, técnicas e histórias para o pescador apaixonado — do iniciante ao mestre das águas.</p>
+</section>
+
+<section class="featured">
+  <a class="featured-card" href="#">
+    <div class="featured-img">
+      <div class="water-scene">
+        <div class="sky-layer"></div>
+        <div class="sun"></div>
+        <div class="water-layer"></div>
+        <div class="wave"></div>
+        <svg style="position:absolute;top:10%;right:12%;opacity:.9" width="80" height="160" viewBox="0 0 80 160">
+          <line x1="70" y1="10" x2="20" y2="150" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="20" y1="150" x2="19" y2="158" stroke="rgba(79,195,247,.8)" stroke-width="1.5"/>
+          <circle cx="19" cy="158" r="3" fill="rgba(79,195,247,.6)"/>
+        </svg>
+        <svg class="fish-anim" width="100" height="50" viewBox="0 0 100 50">
+          <ellipse cx="45" cy="25" rx="32" ry="14" fill="rgba(229,115,115,.75)"/>
+          <path d="M80 25 L100 10 L95 25 L100 40 Z" fill="rgba(229,115,115,.5)"/>
+          <circle cx="20" cy="22" r="4" fill="rgba(255,255,255,.6)"/>
+          <circle cx="18" cy="21" r="1.5" fill="rgba(0,0,0,.5)"/>
+          <path d="M35 18 Q45 25 35 32" stroke="rgba(255,255,255,.3)" stroke-width="1.5" fill="none"/>
+          <path d="M50 18 Q60 25 50 32" stroke="rgba(255,255,255,.3)" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="featured-badge">⭐ Destaque</div>
+    </div>
+    <div class="featured-content">
+      <span class="category-tag">🐟 Técnica Avançada</span>
+      <h2>Pesca de Tucunaré no Pantanal: O Guia Definitivo</h2>
+      <p>Descubra as técnicas mais eficazes para capturar o rei das águas doces brasileiras. Desde a escolha do equipamento até os segredos que os guias turísticos jamais revelam.</p>
+      <div class="article-meta">
+        <span>✍️ Ricardo Matos</span>
+        <span>📅 12 Abr 2026</span>
+        <span>⏱ 15 min leitura</span>
+      </div>
+    </div>
+  </a>
+</section>
+
+<div class="section-header">
+  <h2 class="section-title">Artigos Recentes</h2>
+  <a class="see-all" href="#">Ver todos →</a>
+</div>
+
+<div class="articles-grid">
+  <a class="article-card" href="#"><div class="card-img ci1"><div class="card-img-icon">🦈</div></div><div class="card-body"><span class="category-tag">Equipamentos</span><h3>As Melhores Varas de Pesca para 2026</h3><p>Comparamos 12 modelos nacionais e importados para você fazer a escolha certa sem gastar além do necessário.</p><div class="card-footer"><span>⏱ 8 min</span><div class="difficulty"><div class="dd a"></div><div class="dd"></div><div class="dd"></div></div></div></div></a>
+  <a class="article-card" href="#"><div class="card-img ci2"><div class="card-img-icon">🌊</div></div><div class="card-body"><span class="category-tag">Destinos</span><h3>Pesca no Mar: Litoral Sul Catarinense</h3><p>As praias e pontos mais produtivos para quem quer experimentar a pesca oceânica sem embarcação.</p><div class="card-footer"><span>⏱ 11 min</span><div class="difficulty"><div class="dd a"></div><div class="dd a"></div><div class="dd"></div></div></div></div></a>
+  <a class="article-card" href="#"><div class="card-img ci3"><div class="card-img-icon">🎯</div></div><div class="card-body"><span class="category-tag">Iniciantes</span><h3>Primeiros Passos: Aprenda a Pescar em 7 Dias</h3><p>Um plano completo para iniciantes absolutos, com exercícios diários e lista de materiais acessíveis.</p><div class="card-footer"><span>⏱ 6 min</span><div class="difficulty"><div class="dd a"></div><div class="dd"></div><div class="dd"></div></div></div></div></a>
+  <a class="article-card" href="#"><div class="card-img ci4"><div class="card-img-icon">🌙</div></div><div class="card-body"><span class="category-tag">Técnica</span><h3>Pesca Noturna: Por Que os Peixes Grandes Saem à Noite</h3><p>Comportamento, isca, iluminação e segurança — tudo para dominar a pesca após o pôr do sol.</p><div class="card-footer"><span>⏱ 10 min</span><div class="difficulty"><div class="dd a"></div><div class="dd a"></div><div class="dd a"></div></div></div></div></a>
+  <a class="article-card" href="#"><div class="card-img ci5"><div class="card-img-icon">🐠</div></div><div class="card-body"><span class="category-tag">Espécies</span><h3>Conheça o Dourado: O Tigre dos Rios Brasileiros</h3><p>Tudo sobre hábitos, habitat, melhor época e técnicas específicas para capturar esse gigante fluvial.</p><div class="card-footer"><span>⏱ 12 min</span><div class="difficulty"><div class="dd a"></div><div class="dd a"></div><div class="dd"></div></div></div></div></a>
+  <a class="article-card" href="#"><div class="card-img ci6"><div class="card-img-icon">🪝</div></div><div class="card-body"><span class="category-tag">Iscas</span><h3>Iscas Artificiais vs Naturais: Quando Usar Cada Uma</h3><p>A escolha certa da isca pode ser a diferença entre uma tarde produtiva e voltar de mãos vazias.</p><div class="card-footer"><span>⏱ 9 min</span><div class="difficulty"><div class="dd a"></div><div class="dd a"></div><div class="dd"></div></div></div></div></a>
+</div>
+
+<div class="section-header" style="margin-top:1.5rem">
+  <h2 class="section-title">Dicas da Semana</h2>
+</div>
+
+<div class="content-with-sidebar">
+  <div class="tips-list">
+    <a class="tip-item" href="#"><div class="tip-num">01</div><div class="tip-content"><h4>Leia a água antes de lançar</h4><p>Observe correntes, sombras, vegetação aquática e entradas de tributários. Onde há estrutura, há peixe. Os mestres gastam mais tempo lendo o ambiente do que pescando.</p></div></a>
+    <a class="tip-item" href="#"><div class="tip-num">02</div><div class="tip-content"><h4>A hora certa faz toda a diferença</h4><p>Amanhecer e entardecer são os períodos mais produtivos. O sol alto do meio-dia é o pior momento — os peixes vão para as profundezas em busca de temperatura ideal.</p></div></a>
+    <a class="tip-item" href="#"><div class="tip-num">03</div><div class="tip-content"><h4>Mantenha o fio calibrado e sem nós</h4><p>Um fio de qualidade inferior custa mais do que a isca mais cara — em peixes perdidos. Verifique o monofilamento com frequência e troque ao primeiro sinal de desgaste.</p></div></a>
+    <a class="tip-item" href="#"><div class="tip-num">04</div><div class="tip-content"><h4>Silêncio é sua maior vantagem</h4><p>Peixes de água clara percebem vibrações com extrema sensibilidade. Movimentos bruscos no barco ou na margem afugentam o cardume antes do seu lançamento.</p></div></a>
+  </div>
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <div class="widget-title">🏷️ Categorias</div>
+      <div class="tag-cloud">
+        <span class="tag-pill">Técnica</span><span class="tag-pill">Equipamentos</span><span class="tag-pill">Espécies</span><span class="tag-pill">Destinos</span><span class="tag-pill">Iscas</span><span class="tag-pill">Iniciantes</span><span class="tag-pill">Mar</span><span class="tag-pill">Rio</span><span class="tag-pill">Lagoa</span><span class="tag-pill">Fly Fishing</span><span class="tag-pill">Noturna</span><span class="tag-pill">Conservação</span>
+      </div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">📅 Melhor Época</div>
+      <div class="season-item"><div class="season-row"><span class="season-label">🐟 Tucunaré</span><span class="season-sub">Set–Mar</span></div><div class="season-bar" style="width:75%"></div></div>
+      <div class="season-item"><div class="season-row"><span class="season-label">🐡 Dourado</span><span class="season-sub">Out–Fev</span></div><div class="season-bar" style="width:60%"></div></div>
+      <div class="season-item"><div class="season-row"><span class="season-label">🦈 Robalo</span><span class="season-sub">Nov–Abr</span></div><div class="season-bar" style="width:50%"></div></div>
+      <div class="season-item"><div class="season-row"><span class="season-label">🐠 Pintado</span><span class="season-sub">Ano todo</span></div><div class="season-bar" style="width:90%"></div></div>
+    </div>
+    <div class="sidebar-widget">
+      <div class="widget-title">🌡️ Previsão Hidrológica</div>
+      <p style="font-size:.82rem;color:var(--text2);line-height:1.6;font-weight:300">Rio Paraná em nível estável. Condições favoráveis para pesca de fundo nas próximas 72h. Temperatura da água: 24°C.</p>
+    </div>
+  </aside>
+</div>
+
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h3>🎣 Receba as melhores dicas na sua caixa de entrada</h3>
+    <p>Sem spam. Apenas conteúdo de qualidade toda semana para melhorar a sua pescaria.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="seu@email.com">
+      <button class="newsletter-btn">Assinar</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AguaViva — Revista de Pesca · Feito com ❤️ para pescadores apaixonados do Brasil</p>
+</footer>
+
+<script>
+  document.getElementById('themeToggle').addEventListener('change', function(){
+    document.documentElement.setAttribute('data-theme', this.checked ? 'dark' : 'light');
+  });
+</script>
+</body>
+</html>
